@@ -237,7 +237,11 @@ window.peta = function () {
                         .bindTooltip(`${esc(w.nama)}: ${angka(w.n)} properti, median ${fmt(w.median)}. Klik untuk memperbesar.`)
                         .on('click', () => {
                             const pts = kec.filter(k => k.kota === w.nama).map(k => [k.lat, k.lng]);
-                            if (pts.length) map.flyToBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 13 });
+                            if (pts.length) {
+                                map.flyToBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 13 });
+                            } else {
+                                map.flyTo([w.lat, w.lng], 12);
+                            }
                         });
                 });
             } else {
