@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Riwayat;
+use App\Models\User;
 use App\Services\ModelApiService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class PageController extends Controller
@@ -26,11 +28,22 @@ class PageController extends Controller
 
     public function loginStore(Request $r)
     {
-        if (strtolower((string) $r->input('email')) === self::DEMO_EMAIL && $r->input('password') === self::DEMO_PASS) {
+        $email = strtolower(trim((string) $r->input('email')));
+        $password = (string) $r->input('password');
+
+        $user = User::where('email', $email)->first();
+        if ($user && Hash::check($password, $user->password)) {
+            $r->session()->regenerate();
+            session(['user' => ['name' => $user->name, 'email' => $user->email]]);
+            return redirect(session()->pull('intended', route('home')));
+        }
+
+        if ($email === self::DEMO_EMAIL && $password === self::DEMO_PASS) {
             $r->session()->regenerate();
             session(['user' => ['name' => 'Demo Pengguna', 'email' => self::DEMO_EMAIL]]);
             return redirect(session()->pull('intended', route('home')));
         }
+
         // Pesan sengaja tidak menyebut mana yang salah
         return back()->withInput($r->only('email'))->withErrors(['login' => 'Email atau password salah.']);
     }
@@ -56,12 +69,19 @@ class PageController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak sama.',
         ]);
 
-        if (strtolower($data['email']) === self::DEMO_EMAIL) { // DUMMY: anggap sudah terdaftar
+        $email = strtolower(trim($data['email']));
+        if ($email === self::DEMO_EMAIL || User::where('email', $email)->exists()) {
             return back()->withInput($r->only('name', 'email'))->withErrors(['email' => 'Email sudah terdaftar.']);
         }
 
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $email,
+            'password' => Hash::make($data['password']),
+        ]);
+
         $r->session()->regenerate();
-        session(['user' => ['name' => $data['name'], 'email' => $data['email']]]);
+        session(['user' => ['name' => $user->name, 'email' => $user->email]]);
         return redirect(session()->pull('intended', route('home')))->with('success', 'Pendaftaran berhasil.');
     }
 
