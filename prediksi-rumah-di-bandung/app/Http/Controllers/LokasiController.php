@@ -12,8 +12,8 @@ class LokasiController extends Controller
     private function validasi(Request $r): array
     {
         return $r->validate([
-            'lat' => 'required|numeric|between:-7.25,-6.70',
-            'lng' => 'required|numeric|between:107.40,107.90',
+            'lat' => 'required|numeric|between:-7.35,-6.65',
+            'lng' => 'required|numeric|between:107.10,108.05',
         ]);
     }
 
