@@ -144,7 +144,10 @@ function predictForm() {
         }
         return masuk;
     }
-    const dalamBandung = (lat, lng) => cincin.length > 0 && cincin.some(r => dalamCincin(lat, lng, r));
+    const dalamBandung = (lat, lng) => {
+        const la = Number(lat), ln = Number(lng);
+        return cincin.length > 0 && cincin.some(r => dalamCincin(la, ln, r));
+    };
 
     // Objek Leaflet disimpan di luar data Alpine supaya tidak dibungkus proxy
     let map = null, marker = null, tokenMdpl = 0, tokenAlamat = 0;

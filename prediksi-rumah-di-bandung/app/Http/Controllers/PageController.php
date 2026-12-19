@@ -75,15 +75,13 @@ class PageController extends Controller
             return back()->withInput($r->only('name', 'email'))->withErrors(['email' => 'Email sudah terdaftar.']);
         }
 
-        $user = User::create([
+        User::create([
             'name' => $data['name'],
             'email' => $email,
             'password' => Hash::make($data['password']),
         ]);
 
-        $r->session()->regenerate();
-        session(['user' => ['name' => $user->name, 'email' => $user->email]]);
-        return redirect(session()->pull('intended', route('home')))->with('success', 'Pendaftaran berhasil.');
+        return redirect()->route('login')->with('success', 'Pendaftaran berhasil. Silakan login.');
     }
 
     public function forgotForm()

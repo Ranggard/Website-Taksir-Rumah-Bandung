@@ -50,5 +50,29 @@
             <button class="btn btn-primary">Simpan perubahan</button>
         </div>
     </form>
+
+    <div class="card mt-6 border-red-200 p-6 sm:p-8">
+        <h2 class="text-lg font-semibold text-red-700">Hapus Akun</h2>
+        <p class="mt-1 text-sm text-slate-600">
+            Menghapus akun akan menghapus seluruh riwayat prediksi Anda secara permanen.
+        </p>
+
+        @if ($errors->has('delete_account'))
+            <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{{ $errors->first('delete_account') }}</p>
+        @endif
+
+        <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 space-y-4">
+            @csrf @method('DELETE')
+            <div>
+                <label class="label">Masukkan ulang email akun Anda ({{ $user['email'] }})</label>
+                <input name="confirm_email" type="email" class="input" placeholder="{{ $user['email'] }}" required>
+            </div>
+            <div>
+                <label class="label">Ketik <span class="font-mono font-semibold text-red-700">DELETE</span> untuk konfirmasi</label>
+                <input name="confirm_delete" type="text" class="input" placeholder="DELETE" required>
+            </div>
+            <button type="submit" class="btn bg-red-600 text-white hover:bg-red-700">Hapus Akun Permanen</button>
+        </form>
+    </div>
 </div>
 @endsection

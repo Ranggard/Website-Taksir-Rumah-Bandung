@@ -38,6 +38,7 @@ Route::get('/cek-env', fn () => response()->json([
     Route::get('/peta', [P::class, 'map'])->name('map');
     Route::get('/profil', [P::class, 'profile'])->name('profile');
     Route::put('/profil', [P::class, 'profileUpdate'])->name('profile.update');
+    Route::delete('/profil', [P::class, 'profileDestroy'])->name('profile.destroy');
     Route::post('/logout', [P::class, 'logout'])->name('logout');
 
     // Endpoint data (dipanggil dari JavaScript)
