@@ -77,7 +77,6 @@
                             <p class="font-display text-lg font-bold text-pine">{{ $it['harga_ringkas'] }}</p>
                             <div class="flex gap-2 text-sm">
                                 <button class="btn btn-ghost !px-3 !py-1.5" @click="insightId = {{ $it['id'] }}">Lihat Insight</button>
-                                <button class="btn btn-ghost !px-3 !py-1.5" @click="$store.toast.show('Unduh PDF dibuat di tahap backend')">Unduh PDF</button>
                                 <button class="btn btn-ghost !px-3 !py-1.5 !text-red-600" @click="hapusId = {{ $it['id'] }}">Hapus</button>
                             </div>
                         </div>
