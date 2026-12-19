@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Riwayat;
 use App\Models\User;
+use App\Services\GeminiInsightService;
 use App\Services\ModelApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
