@@ -64,8 +64,8 @@
         <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 space-y-4">
             @csrf @method('DELETE')
             <div>
-                <label class="label">Masukkan ulang email akun Anda ({{ $user['email'] }})</label>
-                <input name="confirm_email" type="email" class="input" placeholder="{{ $user['email'] }}" required>
+                <label class="label">Masukkan ulang email akun Anda ({{ session('user.email') }})</label>
+                <input name="confirm_email" type="email" class="input" placeholder="{{ session('user.email') }}" required>
             </div>
             <div>
                 <label class="label">Ketik <span class="font-mono font-semibold text-red-700">DELETE</span> untuk konfirmasi</label>
