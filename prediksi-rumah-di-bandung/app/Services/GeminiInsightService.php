@@ -14,7 +14,7 @@ class GeminiInsightService
             return null;
         }
 
-        $model = (string) config('services.gemini.model', 'gemini-2.5-flash');
+        $model = (string) config('services.gemini.model', 'gemini-4-hydrogen');
         $url = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}";
 
         $hargaRp = 'Rp ' . number_format($harga, 0, ',', '.');
