@@ -264,11 +264,38 @@ class PageController extends Controller
             'password_baru.confirmed' => 'Konfirmasi password tidak sama.',
         ]);
 
-        if (filled($d['password_lama'] ?? null) && $d['password_lama'] !== self::DEMO_PASS) { // DUMMY
-            return back()->withInput($r->only('name', 'email'))->withErrors(['password_lama' => 'Password lama salah.']);
+        $oldEmail = strtolower($this->emailUser());
+        $newEmail = strtolower(trim($d['email']));
+        $user = User::where('email', $oldEmail)->first();
+
+        if (filled($d['password_lama'] ?? null)) {
+            $validOld = $user
+                ? Hash::check($d['password_lama'], $user->password)
+                : ($oldEmail === self::DEMO_EMAIL && $d['password_lama'] === self::DEMO_PASS);
+
+            if (!$validOld) {
+                return back()->withInput($r->only('name', 'email'))->withErrors(['password_lama' => 'Password lama salah.']);
+            }
         }
 
-        session(['user' => ['name' => $d['name'], 'email' => $d['email']]]);
+        if ($user) {
+            if ($newEmail !== $oldEmail && User::where('email', $newEmail)->exists()) {
+                return back()->withInput($r->only('name', 'email'))->withErrors(['email' => 'Email sudah terdaftar.']);
+            }
+
+            $user->name = $d['name'];
+            $user->email = $newEmail;
+            if (filled($d['password_baru'] ?? null)) {
+                $user->password = Hash::make($d['password_baru']);
+            }
+            $user->save();
+
+            if ($newEmail !== $oldEmail) {
+                Riwayat::where('user_email', $oldEmail)->update(['user_email' => $newEmail]);
+            }
+        }
+
+        session(['user' => ['name' => $d['name'], 'email' => $newEmail]]);
         return back()->with('success', 'Profil berhasil diperbarui.');
     }
 
