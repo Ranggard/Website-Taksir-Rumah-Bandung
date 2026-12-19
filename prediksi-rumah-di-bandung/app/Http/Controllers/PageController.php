@@ -36,13 +36,13 @@ class PageController extends Controller
         if ($user && Hash::check($password, $user->password)) {
             $r->session()->regenerate();
             session(['user' => ['name' => $user->name, 'email' => $user->email]]);
-            return redirect(session()->pull('intended', route('home')));
+            return redirect()->route('home');
         }
 
         if ($email === self::DEMO_EMAIL && $password === self::DEMO_PASS) {
             $r->session()->regenerate();
             session(['user' => ['name' => 'Demo Pengguna', 'email' => self::DEMO_EMAIL]]);
-            return redirect(session()->pull('intended', route('home')));
+            return redirect()->route('home');
         }
 
         // Pesan sengaja tidak menyebut mana yang salah
@@ -75,13 +75,15 @@ class PageController extends Controller
             return back()->withInput($r->only('name', 'email'))->withErrors(['email' => 'Email sudah terdaftar.']);
         }
 
-        User::create([
+        $user = User::create([
             'name' => $data['name'],
             'email' => $email,
             'password' => Hash::make($data['password']),
         ]);
 
-        return redirect()->route('login')->with('success', 'Pendaftaran berhasil. Silakan login.');
+        $r->session()->regenerate();
+        session(['user' => ['name' => $user->name, 'email' => $user->email]]);
+        return redirect()->route('home')->with('success', 'Pendaftaran berhasil.');
     }
 
     public function forgotForm()
