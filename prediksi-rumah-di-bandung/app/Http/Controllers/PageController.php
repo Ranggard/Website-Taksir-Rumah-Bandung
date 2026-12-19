@@ -270,6 +270,34 @@ class PageController extends Controller
         return back()->with('success', 'Profil berhasil diperbarui.');
     }
 
+    public function profileDestroy(Request $r)
+    {
+        $email = strtolower($this->emailUser());
+        $r->validate([
+            'confirm_email' => ['required', 'email'],
+            'confirm_delete' => ['required', 'string'],
+        ], [
+            'confirm_email.required' => 'Email konfirmasi wajib diisi.',
+            'confirm_delete.required' => 'Ketik DELETE untuk konfirmasi.',
+        ]);
+
+        if (strtolower(trim((string) $r->input('confirm_email'))) !== $email) {
+            return back()->withErrors(['delete_account' => 'Email konfirmasi tidak sesuai dengan akun Anda.']);
+        }
+
+        if (strtoupper(trim((string) $r->input('confirm_delete'))) !== 'DELETE') {
+            return back()->withErrors(['delete_account' => 'Ketik kata DELETE dengan benar untuk menghapus akun.']);
+        }
+
+        Riwayat::where('user_email', $email)->delete();
+        User::where('email', $email)->delete();
+
+        $r->session()->invalidate();
+        $r->session()->regenerateToken();
+
+        return redirect()->route('home')->with('success', 'Akun dan seluruh riwayat Anda telah dihapus.');
+    }
+
     // ================= Pembantu =================
     private function emailUser(): string
     {
