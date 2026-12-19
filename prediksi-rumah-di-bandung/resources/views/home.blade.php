@@ -70,7 +70,7 @@
             ['Isi data rumah', 'Luas tanah, luas bangunan, kamar tidur, kamar mandi, dan garasi.'],
             ['Cari lokasi', 'Ketik alamat, pilih saran, lalu ketinggian (MDPL) terisi otomatis.'],
             ['Dapatkan estimasi', 'Harga dihitung dari 8 data utama memakai model machine learning.'],
-            ['Baca insight', 'Hasil tersimpan di riwayat dan bisa diunduh sebagai PDF.'],
+            ['Baca insight', 'Hasil analisis dan estimasi harga tersimpan otomatis di riwayat.'],
         ] as $i => [$judul, $isi])
             <li class="card">
                 <span class="grid h-8 w-8 place-items-center rounded-full bg-pine text-sm font-semibold text-white">{{ $i + 1 }}</span>
