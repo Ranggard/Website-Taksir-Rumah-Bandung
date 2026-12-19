@@ -153,7 +153,7 @@ class PageController extends Controller
             'furnishing' => $d['furnishing'] ?? null,
             'deskripsi' => $d['deskripsi'] ?? null,
             'harga' => $harga,
-            'insight' => app(GeminiInsightService::class)->generate($d, $harga) ?? $this->insight($d, $harga),
+            'insight' => app(GeminiInsightService::class)->generate($d, $harga),
         ]);
 
         return redirect()->route('result', $riwayat->id);
